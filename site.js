@@ -3,7 +3,8 @@ const S = window.SITE, $ = q => document.querySelector(q);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const rich = s => esc(s).replace(/\*(.+?)\*/g, "<em>$1</em>");
 const roll = s => `<span class="roll" role="text" aria-label="${esc(s)}">${[...s].map((c, i) => `<i aria-hidden="true" style="--i:${i}" data-c="${esc(c)}"></i>`).join("")}</span>`;
-const lockup = (small, big, dot, tag = "div") => `<${tag} class="lockup"${dot ? ` style="--at:${+S.title.at};--small:${+S.title.size}"` : ""}><small>${esc(small)}</small> ${esc(big)}${dot ? '<span class="dot"></span>' : ""}</${tag}>`;
+const DOT = '<span class="dot"></span>', DOT_LINK = '<a class="dot" href="#contact" tabindex="-1" aria-hidden="true"></a>';
+const lockup = (small, big, dot, tag = "div") => `<${tag} class="lockup"${dot ? ` style="--at:${+S.title.at};--small:${+S.title.size}"` : ""}><small>${esc(small)}</small> ${esc(big)}${dot ? (tag === "h1" ? DOT_LINK : DOT) : ""}</${tag}>`;
 const projects = S.groups.flatMap(g => g.projects);
 const page = document.body.dataset.page;
 
@@ -81,6 +82,7 @@ const pick = t => {
   all.forEach(b => { b.setAttribute("aria-selected", b === t); b.tabIndex = b === t ? 0 : -1; });
   $("#fact").textContent = S.about.tabs[all.indexOf(t)].text;
   $("#fact").setAttribute("aria-labelledby", t.id);
+  $("#fact").classList.remove("swap"); void $("#fact").offsetWidth; $("#fact").classList.add("swap");
 };
 main.addEventListener("keydown", e => {
   if (!e.target.matches("[role=tab]") || !/^Arrow(Left|Right)$/.test(e.key)) return;

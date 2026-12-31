@@ -5,5 +5,7 @@ A static site with no build step. Open `index.html`, or run `python3 -m http.ser
 - `content.js`: all text, links and projects. Edit this one.
 - `assets/`: photos. Add project images here and point a project's `image` at them.
 - `styles.css`, `site.js`: look and behaviour.
+- `motion.js`: the moving nav dot and the cursor. Optional.
+- `loader.js`: the opening animation on Home. Optional.
 
 To host on GitHub Pages: Settings → Pages → deploy from a branch → choose the branch and `/ (root)`.

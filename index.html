@@ -10,7 +10,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500&display=swap">
 <link rel="stylesheet" href="styles.css">
-<script>document.documentElement.classList.add("js")</script>
+<script>document.documentElement.classList.add("js");if(!location.hash&&!matchMedia("(prefers-reduced-motion:reduce)").matches)document.documentElement.classList.add("loading")</script>
 </head>
 <body data-page="home">
 <a class="skip" href="#main">Skip to content</a>
@@ -18,5 +18,7 @@
 <main id="main"><noscript><p style="padding:100px 20px;background:#F3EEE4">Please turn on JavaScript to see this portfolio.</p></noscript></main>
 <script src="content.js"></script>
 <script src="site.js"></script>
+<script src="motion.js"></script>
+<script src="loader.js"></script>
 </body>
 </html>
