@@ -13,7 +13,7 @@ const ART = {
   orbit: (b, c) => `<circle cx="600" cy="400" r="330" fill="none" stroke="${b}" stroke-width="3"/><circle cx="600" cy="400" r="225" fill="none" stroke="${b}" stroke-width="3"/><circle cx="600" cy="400" r="125" fill="${b}"/><circle cx="759" cy="241" r="44" fill="${c}"/><circle cx="395" cy="659" r="26" fill="${c}"/>`,
   tiles: (b, c) => Array.from({ length: 24 }, (_, i) => { const x = i % 6 * 200, y = (i / 6 | 0) * 200, r = i * 7 % 4;
     return r === 3 ? `<circle cx="${x + 100}" cy="${y + 100}" r="62" fill="${c}"/>` : `<path d="M0 0H200A200 200 0 0 1 0 200Z" fill="${r ? b : c}" transform="translate(${x} ${y}) rotate(${r * 90 + i * 90} 100 100)"/>`; }).join(""),
-  sun: (b, c) => `<rect y="600" width="1200" height="200" fill="${b}" opacity=".25"/><circle cx="600" cy="330" r="190" fill="${c}"/><path d="M400 400H800V640A40 40 0 0 1 760 680H440A40 40 0 0 1 400 640Z" fill="${b}"/>`,
+  sun: (b, c) => `<circle cx="600" cy="470" r="230" fill="${c}"/><rect y="470" width="1200" height="330" fill="${b}"/>${[0, 1, 2, 3, 4].map(i => `<rect x="${400 + i * 36}" y="${505 + i * 52}" width="${400 - i * 72}" height="16" rx="8" fill="${c}"/>`).join("")}`,
   hills: (b, c) => `<circle cx="690" cy="260" r="95" fill="${c}"/><path d="M0 520Q300 300 620 500T1200 420V800H0Z" fill="${b}" opacity=".55"/><path d="M0 640Q380 440 720 620T1200 570V800H0Z" fill="${b}"/>`,
   waves: (b, c) => Array.from({ length: 9 }, (_, i) => `<path d="M-50 ${60 + i * 90}q160 -110 325 0t325 0t325 0t325 0" fill="none" stroke="${i % 3 ? b : c}" stroke-width="${i % 3 ? 26 : 44}"/>`).join(""),
 };

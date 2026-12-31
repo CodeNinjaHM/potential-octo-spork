@@ -1,7 +1,7 @@
-/* Home loader: two strands of red dots twist, gather into one, and that dot opens the page
-   like an iris while it travels to the dot in the name. Full on arrival (2.5s), short when
-   returning to Home (1s). Any click, key or scroll skips ahead. The <head> of index.html
-   adds the "loading" class that hides the page until this starts. */
+/* Home loader: the sun comes up behind three ridges, then opens the page like an iris while it
+   travels to the dot in the name. Full on arrival (2.5s), short when returning to Home (1s).
+   Any click, key or scroll skips ahead. The <head> of index.html adds the "loading" class that
+   hides the page until this starts. */
 {
 const root = document.documentElement;
 const play = () => {
@@ -19,12 +19,26 @@ const play = () => {
   const fit = () => { const d = Math.min(devicePixelRatio || 1, 2); w = veil.clientWidth; h = veil.clientHeight; veil.width = w * d; veil.height = h * d; pen.setTransform(d, 0, 0, d, 0, 0); };
   fit(); addEventListener("resize", fit);
 
-  const PER = 7, TWIST = brief ? 0 : 1250, JOIN = brief ? 0 : 400, OPEN = 850, POP = brief ? 180 : 0;
+  const RISE = brief ? 0 : 1600, OPEN = 850, POP = brief ? 180 : 0;
   const unit = v => Math.min(1, Math.max(0, v)), soft = v => v * v * (3 - 2 * v), late = v => 1 - (1 - v) ** 3;
   const disc = (x, y, r, fill) => { pen.fillStyle = fill; pen.beginPath(); pen.arc(x, y, Math.max(0, r), 0, 7); pen.fill(); };
-  /* blush at the back of the twist, full red at the front */
-  const tint = k => `rgb(${236 - 33 * k},${178 - 120 * k},${165 - 127 * k})`;
-  const paper = () => { pen.clearRect(0, 0, w, h); pen.fillStyle = "#F3EEE4"; pen.fillRect(0, 0, w, h); };
+  const SUN = "#F2991F", PAPER = "#EEF1EE";
+  /* [height on screen, wave height, waves across, offset, colour], back to front */
+  const RIDGES = [[.60, .055, 1.3, .4, "#B4C9D5"], [.70, .06, 1.7, 2.1, "#6F8D9D"], [.82, .05, 1.1, 4.4, "#2B4654"]];
+  const ridge = ([at, tall, waves, off, fill], drop) => {
+    pen.fillStyle = fill; pen.beginPath(); pen.moveTo(0, h);
+    for (let i = 0; i <= 60; i++) {
+      const a = i / 60 * Math.PI * 2 * waves + off;
+      pen.lineTo(i / 60 * w, h * (at + drop) - (Math.sin(a) + .45 * Math.sin(a * 2.3 + off) + .16 * Math.sin(a * 6.1)) * Math.min(h, w) * tall);
+    }
+    pen.lineTo(w, h); pen.fill();
+  };
+  const paper = () => { pen.clearRect(0, 0, w, h); pen.fillStyle = PAPER; pen.fillRect(0, 0, w, h); };
+  const glow = (x, y, k) => {
+    const g = pen.createRadialGradient(x, y, 0, x, y, Math.max(w, h) * .5);
+    g.addColorStop(0, `rgba(250,205,146,${.85 * k})`); g.addColorStop(1, "rgba(250,205,146,0)");
+    pen.fillStyle = g; pen.fillRect(0, 0, w, h);
+  };
 
   let start = 0, end = null, skip = false;
   const hurry = e => { skip = true; if (e.cancelable && /wheel|touchmove/.test(e.type)) e.preventDefault(); };
@@ -33,29 +47,29 @@ const play = () => {
 
   const frame = now => {
     start ||= now;
-    const gathered = TWIST + JOIN;
-    if (skip && now - start < TWIST) start = now - TWIST;
-    const t = now - start, big = Math.min(10, w * .024), one = big * 1.2;
+    const gathered = RISE;
+    if (skip && !end && now - start < RISE - 250) start = now - (RISE - 250);
+    const t = now - start, one = Math.min(38, w * .07), peak = h * .38;
     paper();
     if (t < gathered) {
-      const g = soft(unit((t - TWIST) / JOIN)), wide = Math.min(330, w * .6), tall = Math.min(40, w * .075), grow = late(unit(t / 250));
-      Array.from({ length: PER * 2 }, (_, n) => {
-        const col = n % PER, turn = t / 175 + col * .78 + (n < PER ? 0 : Math.PI), front = (1 + Math.cos(turn)) / 2;
-        return { front, x: w / 2 + (col / (PER - 1) - .5) * wide * (1 - g), y: h / 2 + Math.sin(turn) * tall * (1 - g), r: (big * (.35 + .65 * front) * (1 - g) + one * g) * grow, c: front + (1 - front) * g };
-      }).sort((a, b) => a.front - b.front).forEach(d => disc(d.x, d.y, d.r, tint(d.c)));
+      const up = late(unit((t - 200) / (RISE - 300))), low = h + one * 2, y = low + (peak - low) * up;
+      glow(w / 2, y, up);
+      disc(w / 2, y, one, SUN);
+      RIDGES.forEach((r, i) => ridge(r, .5 * (1 - late(unit((t - i * 90) / 700)))));
     } else {
       if (!end) {
         const d = goal.getBoundingClientRect(), n = name.getBoundingClientRect();
         end = { x: d.x + d.width / 2, y: d.y + d.height / 2, r: d.width / 2 };
         name.style.transformOrigin = `${end.x - n.x}px ${end.y - n.y}px`;
       }
-      const from = brief ? end : { x: w / 2, y: h / 2, r: one }, k = unit((t - gathered - POP) / OPEN), m = soft(k);
+      const from = brief ? end : { x: w / 2, y: peak, r: one }, k = unit((t - gathered - POP) / OPEN), m = soft(k);
       if (t >= gathered + POP) root.classList.add("iris");
       const x = from.x + (end.x - from.x) * m, y = from.y + (end.y - from.y) * m;
+      if (!brief) { glow(from.x, from.y, 1 - m); RIDGES.forEach(r => ridge(r, .5 * m)); }
       pen.globalCompositeOperation = "destination-out";
       disc(x, y, late(k) ** 1.4 * Math.hypot(w, h) * 1.1, "#000");
       pen.globalCompositeOperation = "source-over";
-      disc(x, y, (from.r + (end.r - from.r) * m) * (POP ? late(unit((t - gathered) / POP)) : 1), tint(1));
+      disc(x, y, (from.r + (end.r - from.r) * m) * (POP ? late(unit((t - gathered) / POP)) : 1), SUN);
       if (k === 1) {
         veil.remove(); root.classList.remove("iris", "waiting"); root.classList.add("entered");
         removeEventListener("resize", fit); inputs.forEach(n => removeEventListener(n, hurry));
