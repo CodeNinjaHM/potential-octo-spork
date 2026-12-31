@@ -29,24 +29,25 @@ window.SITE = {
   ],
 
   /* layout: "feature" (first two full width, then pairs), "tall" (four upright), "pair" (two across)
-     image:  optional, e.g. "assets/my-project.jpg". Without it a drawn cover is used.
+     image:  optional, e.g. "assets/my-project.jpg". Without it a cut-paper cover is drawn:
+             art is "hills", "depth", "leaves", "sea", "rays" or "shapes"; colors are [background, main, highlight].
      Each slug must be unique: it is the project page's address, project.html#slug */
   groups: [
     { title: "Web & Apps", layout: "feature", projects: [
-      { slug: "project-one",   title: "Project one",   type: "Type of work", art: "hills", colors: ["#F8D9AE", "#2F5566", "#F2991F"] },
-      { slug: "project-two",   title: "Project two",   type: "Type of work", art: "tiles", colors: ["#1F3D4C", "#F2991F", "#DCE7EA"] },
-      { slug: "project-three", title: "Project three", type: "Type of work", art: "waves", colors: ["#DDE7EA", "#5E8496", "#F2991F"] },
-      { slug: "project-four",  title: "Project four",  type: "Type of work", art: "orbit", colors: ["#5E6B3A", "#F3E3B8", "#F2B441"] },
+      { slug: "project-one",   title: "Project one",   type: "Type of work", art: "hills", colors: ["#F8D9AE", "#24485A", "#F2991F"] },
+      { slug: "project-two",   title: "Project two",   type: "Type of work", art: "depth", colors: ["#E4ECEC", "#1F3D4C", "#F2991F"] },
+      { slug: "project-three", title: "Project three", type: "Type of work", art: "leaves", colors: ["#F6E3C5", "#47603F", "#E08A3C"] },
+      { slug: "project-four",  title: "Project four",  type: "Type of work", art: "sea", colors: ["#D5E3EA", "#24485A", "#F2B441"] },
     ]},
     { title: "Motion & Video", layout: "tall", projects: [
-      { slug: "project-five",  title: "Project five",  type: "Type of work", art: "sun", colors: ["#F4C98F", "#6A3B52", "#FBEBD2"] },
-      { slug: "project-six",   title: "Project six",   type: "Type of work", art: "orbit", colors: ["#1B3440", "#A9C3D0", "#F2991F"] },
-      { slug: "project-seven", title: "Project seven", type: "Type of work", art: "hills", colors: ["#A9C6DA", "#3E6478", "#FFF3DE"] },
-      { slug: "project-eight", title: "Project eight", type: "Type of work", art: "tiles", colors: ["#6A3B52", "#E99A7B", "#F6E1DA"] },
+      { slug: "project-five",  title: "Project five",  type: "Type of work", art: "rays", colors: ["#F4C98F", "#6A3B52", "#F6E9D2"] },
+      { slug: "project-six",   title: "Project six",   type: "Type of work", art: "hills", colors: ["#33505F", "#0E1B23", "#F6E3B8"] },
+      { slug: "project-seven", title: "Project seven", type: "Type of work", art: "leaves", colors: ["#A9C6DA", "#24485A", "#F2B441"] },
+      { slug: "project-eight", title: "Project eight", type: "Type of work", art: "depth", colors: ["#F3D9CF", "#6A3B52", "#F2B441"] },
     ]},
     { title: "Graphics & Branding", layout: "pair", projects: [
-      { slug: "project-nine",  title: "Project nine",  type: "Type of work", art: "waves", colors: ["#47603F", "#A9B97A", "#F6D48A"] },
-      { slug: "project-ten",   title: "Project ten",   type: "Type of work", art: "sun", colors: ["#C5D8E3", "#2F5566", "#F2991F"] },
+      { slug: "project-nine",  title: "Project nine",  type: "Type of work", art: "shapes", colors: ["#F3E8D2", "#47603F", "#E08A3C"] },
+      { slug: "project-ten",   title: "Project ten",   type: "Type of work", art: "rays", colors: ["#C5D8E3", "#24485A", "#F2991F"] },
     ]},
   ],
   /* Optional extras for any project's own page:

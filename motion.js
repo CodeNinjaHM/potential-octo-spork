@@ -57,6 +57,10 @@ addEventListener("pageshow", e => { if (e.persisted) { mark(current()); settle()
 addEventListener("resize", settle);
 mark(current()); settle(); document.fonts?.ready.then(settle);
 
+/* ---- Hero sheets slide at different depths as you scroll ---- */
+const land = document.querySelector(".land");
+if (land && !calm.matches) addEventListener("scroll", () => { if (scrollY < innerHeight) land.style.setProperty("--sy", (scrollY / innerHeight).toFixed(3)); }, { passive: true });
+
 /* ---- Light: a warm glow drifts after the pointer, and the hero's sun leans towards it. Mouse only. ---- */
 if (!calm.matches && matchMedia("(hover: hover) and (pointer: fine)").matches) {
   const light = document.createElement("div"), hero = document.querySelector(".haze");

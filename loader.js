@@ -22,18 +22,15 @@ const play = () => {
   const RISE = brief ? 0 : 1600, OPEN = 850, POP = brief ? 180 : 0;
   const unit = v => Math.min(1, Math.max(0, v)), soft = v => v * v * (3 - 2 * v), late = v => 1 - (1 - v) ** 3;
   const disc = (x, y, r, fill) => { pen.fillStyle = fill; pen.beginPath(); pen.arc(x, y, Math.max(0, r), 0, 7); pen.fill(); };
-  const SUN = "#F2991F", PAPER = "#EEF1EE";
-  /* [height on screen, wave height, waves across, offset, colour], back to front */
-  const RIDGES = [[.60, .055, 1.3, .4, "#B4C9D5"], [.70, .06, 1.7, 2.1, "#6F8D9D"], [.82, .05, 1.1, 4.4, "#2B4654"]];
-  const ridge = ([at, tall, waves, off, fill], drop) => {
-    pen.fillStyle = fill; pen.beginPath(); pen.moveTo(0, h);
-    for (let i = 0; i <= 60; i++) {
-      const a = i / 60 * Math.PI * 2 * waves + off;
-      pen.lineTo(i / 60 * w, h * (at + drop) - (Math.sin(a) + .45 * Math.sin(a * 2.3 + off) + .16 * Math.sin(a * 6.1)) * Math.min(h, w) * tall);
-    }
-    pen.lineTo(w, h); pen.fill();
+  const SUN = "#F2991F", MIST = "#EEF1EE";
+  /* the same sheets as the hero, so they settle into it as the page opens */
+  const ridge = (r, drop, k) => {
+    pen.save(); pen.shadowColor = "rgba(11,24,32,.38)"; pen.shadowBlur = 22; pen.shadowOffsetY = -4;
+    pen.fillStyle = r.fill; pen.beginPath(); pen.moveTo(-40, h + 60);
+    PAPER.line(r, w, h, k, -.04, 1.04).forEach(([x, y]) => pen.lineTo(x, y + drop * h));
+    pen.lineTo(w * 1.04, h + 60); pen.fill(); pen.restore();
   };
-  const paper = () => { pen.clearRect(0, 0, w, h); pen.fillStyle = PAPER; pen.fillRect(0, 0, w, h); };
+  const paper = () => { pen.clearRect(0, 0, w, h); pen.fillStyle = MIST; pen.fillRect(0, 0, w, h); };
   const glow = (x, y, k) => {
     const g = pen.createRadialGradient(x, y, 0, x, y, Math.max(w, h) * .5);
     g.addColorStop(0, `rgba(250,205,146,${.85 * k})`); g.addColorStop(1, "rgba(250,205,146,0)");
@@ -55,7 +52,7 @@ const play = () => {
       const up = late(unit((t - 200) / (RISE - 300))), low = h + one * 2, y = low + (peak - low) * up;
       glow(w / 2, y, up);
       disc(w / 2, y, one, SUN);
-      RIDGES.forEach((r, i) => ridge(r, .5 * (1 - late(unit((t - i * 90) / 700)))));
+      PAPER.ridges.forEach((r, i) => ridge(r, .5 * (1 - late(unit((t - i * 90) / 700))), 0));
     } else {
       if (!end) {
         const d = goal.getBoundingClientRect(), n = name.getBoundingClientRect();
@@ -65,7 +62,7 @@ const play = () => {
       const from = brief ? end : { x: w / 2, y: peak, r: one }, k = unit((t - gathered - POP) / OPEN), m = soft(k);
       if (t >= gathered + POP) root.classList.add("iris");
       const x = from.x + (end.x - from.x) * m, y = from.y + (end.y - from.y) * m;
-      if (!brief) { glow(from.x, from.y, 1 - m); RIDGES.forEach(r => ridge(r, .5 * m)); }
+      if (!brief) { glow(from.x, from.y, 1 - m); PAPER.ridges.forEach(r => ridge(r, 0, m)); }
       pen.globalCompositeOperation = "destination-out";
       disc(x, y, late(k) ** 1.4 * Math.hypot(w, h) * 1.1, "#000");
       pen.globalCompositeOperation = "source-over";
