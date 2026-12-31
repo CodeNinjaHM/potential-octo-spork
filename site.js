@@ -9,7 +9,7 @@ const projects = S.groups.flatMap(g => g.projects);
 const page = document.body.dataset.page;
 
 const cover = p => `<span class="cover">${p.image ? `<img src="${esc(p.image)}" alt="" loading="lazy">` : PAPER.cover(p.art, p.colors)}</span>`;
-const INK = "#13222B", MIST = "#EEF1EE", SKY = "#B4C9D5", SLATE = "#6F8D9D", DEEP = "#2B4654";
+const INK = "#13222B", MIST = "#EEF1EE", SKY = "#BFD1DB", SLATE = "#7F9BAA", DEEP = "#3E5B6A";
 
 const connect = () => `<section class="connect haze-low" id="contact">${PAPER.edge(page === "about" ? [SKY, "#D8E3E7", MIST] : [DEEP, SLATE, SKY, MIST], 1)}<div class="wrap">
   ${lockup("Let’s", "Connect", false, "h2")}
@@ -23,7 +23,7 @@ const home = () => `<section class="hero haze"><div class="land" aria-hidden="tr
   <div style="position:relative">${lockup(S.title.small, S.title.big, true, "h1")}
   <div class="hello"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M8 92C60 92 96 60 96 6"/></svg><a href="#contact">say hello</a></div></div></section>
   <section class="opening dark"><picture><source type="image/webp" srcset="assets/portrait-640.webp 640w, assets/portrait-1200.webp 1200w" sizes="(max-width:700px) 100vw, 60vw"><img src="assets/portrait-1200.jpg" alt="${esc(S.name)} smiling outdoors, with mountains and a low sun behind" width="1200" height="1600"></picture>
-  ${PAPER.side([SLATE, DEEP, INK])}${PAPER.edge([SLATE, DEEP, INK], 2, "low")}
+  ${PAPER.edge(["#22394A", "#1A2D39", INK], 2, "low")}
   <div class="wrap"><p class="statement reveal">${rich(S.statement)}</p><p class="role reveal">${esc(S.role)}</p></div></section>
   <section class="work dark" id="work"><div class="wrap">${S.groups.map(g => `<div class="group"><h2 class="reveal">${esc(g.title).replace("&#38;", "<em>&amp;</em>")}</h2><div class="grid ${esc(g.layout)}">
   ${g.projects.map(p => `<a class="card reveal" href="project.html#${esc(p.slug)}">${cover(p)}<h3>${roll(p.title)}</h3><p>${esc(p.type)} <span class="arrow">→</span></p></a>`).join("")}</div></div>`).join("")}</div></section>

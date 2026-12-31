@@ -25,7 +25,7 @@ const play = () => {
   const SUN = "#F2991F", MIST = "#EEF1EE";
   /* the same sheets as the hero, so they settle into it as the page opens */
   const ridge = (r, drop, k) => {
-    pen.save(); pen.shadowColor = "rgba(11,24,32,.38)"; pen.shadowBlur = 22; pen.shadowOffsetY = -4;
+    pen.save(); pen.shadowColor = "rgba(19,34,43,.16)"; pen.shadowBlur = 36; pen.shadowOffsetY = -6;
     pen.fillStyle = r.fill; pen.beginPath(); pen.moveTo(-40, h + 60);
     PAPER.line(r, w, h, k, -.04, 1.04).forEach(([x, y]) => pen.lineTo(x, y + drop * h));
     pen.lineTo(w * 1.04, h + 60); pen.fill(); pen.restore();
